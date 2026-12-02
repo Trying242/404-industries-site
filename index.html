@@ -1,189 +1,694 @@
-<!-- Bootstrap -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Industries — Sites written in real HTML</title>
+  <meta name="description" content="404 Industries builds professional, accessible websites with semantic HTML, careful CSS, and only the JavaScript an interaction needs. This page is the working sample.">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta property="og:title" content="404 Industries — Sites written in real HTML">
+  <meta property="og:description" content="A professional studio site built with semantic HTML, accessible interactions, and no framework.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!--
+    404 Industries
+    Hand-written HTML, CSS, and JavaScript.
+    No framework and no build step. View source is fair game.
+  -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#12110e" : "#f4f0e7");
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content" data-pattern="skip">Skip to content</a>
 
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-lg-7 col-md-9">
+  <header class="site-header" id="top" data-pattern="header">
+    <div class="header-bar container">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">404</span>
+        <span>Industries</span>
+      </a>
 
-      <div class="card shadow border-0 rounded-4">
-        <div class="card-body p-4 p-md-5 text-center">
+      <nav class="nav-panel" id="navPanel" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#work" data-spy>Work</a></li>
+          <li><a href="#services" data-spy>Services</a></li>
+          <li><a href="#craft" data-spy>Craft</a></li>
+          <li><a href="#contact" data-spy>Contact</a></li>
+        </ul>
+        <a class="btn btn-primary mobile-cta" href="#contact">Start a project</a>
+      </nav>
 
-          <!-- QUIZ -->
-          <div id="quizSection">
-            <p class="text-uppercase fw-bold text-muted mb-2">
-              The Extremely Important Quiz
-            </p>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="themeToggle">
+          <span class="when-light">Dark mode</span>
+          <span class="when-dark">Light mode</span>
+        </button>
+        <a class="btn btn-primary btn-small header-cta" href="#contact">Start a project</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+      </div>
+    </div>
+    <progress id="readProgress" max="100" value="0" aria-label="Reading progress" data-pattern="progress">0%</progress>
+  </header>
 
-            <h1 class="fw-bold mb-3">Let's Find Out Who You Really Are</h1>
-
-            <p class="text-muted mb-4">
-              Answer these highly scientific yes-or-no questions.
-              Your results are definitely very accurate.
-            </p>
-
-            <div class="progress mb-4" style="height: 8px;">
-              <div
-                id="progressBar"
-                class="progress-bar"
-                style="width: 20%;">
-              </div>
-            </div>
-
-            <h3 id="question" class="fw-bold my-5">
-              Do you talk to yourself when nobody is around?
-            </h3>
-
-            <div class="d-flex justify-content-center gap-3">
-              <button
-                class="btn btn-dark btn-lg px-5 rounded-pill"
-                onclick="answer(true)">
-                Yes
-              </button>
-
-              <button
-                class="btn btn-outline-dark btn-lg px-5 rounded-pill"
-                onclick="answer(false)">
-                No
-              </button>
-            </div>
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="stack">
+          <p class="eyebrow">Independent studio</p>
+          <h1 id="hero-title">Professional sites, written in HTML that holds up.</h1>
+          <p class="lede">404 Industries designs marketing sites and web applications with semantic markup, careful CSS, and only the JavaScript an interaction needs. This page is the sample: it responds as you filter, sort, validate, and change the theme.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#work">See the work</a>
+            <a class="btn btn-ghost" href="#contact">Start a project</a>
           </div>
-
-          <!-- RESULT -->
-          <div id="resultSection" class="d-none">
-
-            <p class="text-uppercase fw-bold text-muted">
-              Official Results
-            </p>
-
-            <h1 id="resultTitle" class="fw-bold mb-3"></h1>
-
-            <p id="resultText" class="lead text-muted mb-4"></p>
-
-            <img
-              src="https://i.pinimg.com/736x/bd/ae/1e/bdae1e359fc4648896b95357db0c30a2.jpg"
-              alt="Quiz Result Cat"
-              class="img-fluid rounded-4 shadow mb-4"
-              style="max-width: 450px; width: 100%;"
-            >
-
-            <div>
-              <button
-                class="btn btn-dark rounded-pill px-4"
-                onclick="restartQuiz()">
-                Take It Again
-              </button>
-            </div>
-
-          </div>
-
+          <ul class="hero-points">
+            <li>Semantic landmarks</li>
+            <li>Keyboard first</li>
+            <li>No framework</li>
+          </ul>
         </div>
+
+        <figure class="specimen" data-pattern="figure">
+          <figcaption>
+            <span>index.html</span>
+            <span id="regionLabel">header</span>
+          </figcaption>
+          <pre><code><span class="line is-hot" data-line="header">&lt;header&gt;</span><span class="line is-hot" data-line="header">  &lt;nav aria-label="Primary"&gt;…&lt;/nav&gt;</span><span class="line is-hot" data-line="header">&lt;/header&gt;</span><span class="line" data-line="main">&lt;main id="content"&gt;</span><span class="line" data-line="search">  &lt;search&gt;…&lt;/search&gt;</span><span class="line" data-line="form">  &lt;form method="post"&gt;…&lt;/form&gt;</span><span class="line" data-line="dialog">  &lt;dialog&gt;…&lt;/dialog&gt;</span><span class="line" data-line="main">&lt;/main&gt;</span></code></pre>
+          <div class="region-picker" role="group" aria-label="Highlight a region of the sample">
+            <button type="button" data-region="header" aria-pressed="true">header</button>
+            <button type="button" data-region="main" aria-pressed="false">main</button>
+            <button type="button" data-region="search" aria-pressed="false">search</button>
+            <button type="button" data-region="form" aria-pressed="false">form</button>
+            <button type="button" data-region="dialog" aria-pressed="false">dialog</button>
+          </div>
+        </figure>
       </div>
 
+      <div class="container">
+        <ul class="metrics">
+          <li>
+            <strong id="patternCount">12</strong>
+            <span>HTML patterns on this page</span>
+          </li>
+          <li>
+            <strong>0</strong>
+            <span>Frameworks required</span>
+          </li>
+          <li>
+            <strong id="studyCount">6</strong>
+            <span>Composite case studies</span>
+          </li>
+          <li>
+            <strong>1</strong>
+            <span>Stylesheet, written by hand</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span>01</span> Work</p>
+          <h2 id="work-title">Selected studies</h2>
+          <p class="lede">Composite studies, written to show structure rather than to name real clients. Search by name or by the HTML feature they use.</p>
+        </header>
+
+        <search class="work-search" data-pattern="search">
+          <form id="workFinder">
+            <div class="finder-row">
+              <div class="field">
+                <label for="workSearch">Search projects</label>
+                <input id="workSearch" name="q" type="search" list="featureHints" placeholder="Try table, clinic, dialog" autocomplete="off">
+                <datalist id="featureHints">
+                  <option value="table"></option>
+                  <option value="dialog"></option>
+                  <option value="form"></option>
+                  <option value="search"></option>
+                  <option value="meter"></option>
+                  <option value="figure"></option>
+                  <option value="details"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <span id="filterLabel">Show</span>
+                <div class="chip-row" role="group" aria-labelledby="filterLabel">
+                  <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="chip" data-filter="site" aria-pressed="false">Sites</button>
+                  <button type="button" class="chip" data-filter="app" aria-pressed="false">Applications</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </search>
+
+        <p id="workCount" class="result-count" aria-live="polite" aria-atomic="true">Showing all 6 projects</p>
+
+        <ul class="work-grid">
+          <li>
+            <article class="work-card" data-kind="site">
+              <div class="wire wire-a" data-tone="clay" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="work-body">
+                <p class="kind">Site</p>
+                <h3>Northline Co-op</h3>
+                <p>A weekly grocery box, marked up as a catalog and an order form rather than a stack of anonymous containers.</p>
+                <ul class="tag-list">
+                  <li>search</li>
+                  <li>form</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card" data-kind="app">
+              <div class="wire wire-e" data-tone="teal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="work-body">
+                <p class="kind">Application</p>
+                <h3>Harbor Ledger</h3>
+                <p>Invoices stay in a table with real headers. Notes and payment details open in a dialog instead of a new page.</p>
+                <ul class="tag-list">
+                  <li>table</li>
+                  <li>dialog</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card" data-kind="site">
+              <div class="wire wire-c" data-tone="sand" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="work-body">
+                <p class="kind">Site</p>
+                <h3>Fieldnote Clinic</h3>
+                <p>Appointment requests use grouped fields, visible labels, and errors tied to the control that failed.</p>
+                <ul class="tag-list">
+                  <li>form</li>
+                  <li>details</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card" data-kind="site">
+              <div class="wire wire-d" data-tone="olive" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="work-body">
+                <p class="kind">Site</p>
+                <h3>Cedar &amp; Pine</h3>
+                <p>An editorial brand page: a figure with a caption, an outline you can follow, and type that matches the document.</p>
+                <ul class="tag-list">
+                  <li>figure</li>
+                  <li>nav</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card" data-kind="app">
+              <div class="wire wire-b" data-tone="ink" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="work-body">
+                <p class="kind">Application</p>
+                <h3>Municipal Atlas</h3>
+                <p>A public directory with a search landmark and a department table that can be sorted from the keyboard.</p>
+                <ul class="tag-list">
+                  <li>search</li>
+                  <li>table</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card" data-kind="app">
+              <div class="wire wire-f" data-tone="wine" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="work-body">
+                <p class="kind">Application</p>
+                <h3>Sable Status</h3>
+                <p>Incident notices carry a real <code>time</code> element, and a meter shows how full an update is as you write.</p>
+                <ul class="tag-list">
+                  <li>meter</li>
+                  <li>time</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <p id="workEmpty" class="empty" hidden>No projects match that search. Try a feature such as table, form, or dialog.</p>
+      </div>
+    </section>
+
+    <section class="section band" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span>02</span> Services</p>
+          <h2 id="services-title">What we build</h2>
+          <p class="lede">The same standard on every engagement: a document that reads clearly, then an interface that feels finished.</p>
+        </header>
+        <div class="service-grid">
+          <article class="service-card">
+            <p class="service-index">01</p>
+            <h3>Marketing sites</h3>
+            <p>Pages with a spine: landmarks, a single heading hierarchy, and forms a person can finish without guessing what to type.</p>
+          </article>
+          <article class="service-card">
+            <p class="service-index">02</p>
+            <h3>Web applications</h3>
+            <p>Portals and tools where the table is a table, the dialog is a dialog, and search is a search landmark.</p>
+          </article>
+          <article class="service-card">
+            <p class="service-index">03</p>
+            <h3>Accessibility rebuilds</h3>
+            <p>An existing site restructured so keyboard, screen reader, zoom, and contrast paths work together.</p>
+          </article>
+          <article class="service-card">
+            <p class="service-index">04</p>
+            <h3>Front-end systems</h3>
+            <p>Tokens, examples, and CSS your team can extend, without a framework requirement for the marketing surface.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="craft" aria-labelledby="craft-title">
+      <div class="container craft-layout">
+        <header class="section-head stack">
+          <p class="eyebrow"><span>03</span> Craft</p>
+          <h2 id="craft-title">HTML, used on purpose</h2>
+          <p class="lede">The tabs follow the <abbr title="Accessible Rich Internet Applications">ARIA</abbr> pattern, because HTML has no native tab. Everything else here is a <mark>built-in element</mark>: table, meter, popover, dialog.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" popovertarget="glossary">Open the glossary</button>
+            <button type="button" class="btn btn-ghost" data-open-brief>Open the brief</button>
+          </div>
+          <div id="glossary" popover aria-labelledby="glossaryTitle" data-pattern="popover">
+            <div class="popover-head">
+              <p class="panel-title" id="glossaryTitle">Glossary</p>
+              <button type="button" class="btn btn-ghost btn-small" popovertarget="glossary" popovertargetaction="hide">Close</button>
+            </div>
+            <dl>
+              <dt><dfn>Landmark</dfn></dt>
+              <dd>A region such as header, main, or footer that assistive technology can jump to.</dd>
+              <dt><dfn>Dialog</dfn></dt>
+              <dd>A window above the page that keeps keyboard focus until it closes.</dd>
+              <dt><dfn>Popover</dfn></dt>
+              <dd>A light layer dismissed by clicking outside or pressing Escape. This glossary is one.</dd>
+              <dt><dfn>Disclosure</dfn></dt>
+              <dd>A details element. The summary is the question; the answer stays closed until opened.</dd>
+              <dt><dfn>Meter</dfn></dt>
+              <dd>A measurement inside a known range. The contact form uses one for message length.</dd>
+              <dt><dfn>Progress</dfn></dt>
+              <dd>How far you are through a task or a page. The bar under the navigation is one.</dd>
+            </dl>
+          </div>
+        </header>
+
+        <div class="panel-card">
+          <div class="tablist" role="tablist" aria-label="HTML specimens" data-pattern="tabs">
+            <button type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="true" tabindex="0">Page map</button>
+            <button type="button" role="tab" id="tab-table" aria-controls="panel-table" aria-selected="false" tabindex="-1">Techniques</button>
+            <button type="button" role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" tabindex="-1">Live form</button>
+          </div>
+
+          <div role="tabpanel" id="panel-map" aria-labelledby="tab-map" tabindex="0">
+            <p class="hint">These links are the real sections. The current one is marked as you scroll.</p>
+            <nav class="page-map" aria-label="On this page">
+              <ol>
+                <li><a href="#work" data-spy>Work</a></li>
+                <li><a href="#services" data-spy>Services</a></li>
+                <li><a href="#craft" data-spy>Craft</a></li>
+                <li><a href="#process" data-spy>Process</a></li>
+                <li><a href="#questions" data-spy>Questions</a></li>
+                <li><a href="#contact" data-spy>Contact</a></li>
+              </ol>
+            </nav>
+          </div>
+
+          <div role="tabpanel" id="panel-table" aria-labelledby="tab-table" tabindex="0" hidden>
+            <p id="sortHint" class="hint">Choose a column heading to sort. The sort uses the text already in the cells.</p>
+            <div class="table-wrap">
+              <table id="patternTable" data-pattern="table">
+                <caption>Patterns you can point to on this page</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="none"><button type="button">Pattern</button></th>
+                    <th scope="col" aria-sort="none"><button type="button">Element</button></th>
+                    <th scope="col" aria-sort="none"><button type="button">Where it shows up</button></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Skip link</td>
+                    <td><code>a</code></td>
+                    <td>First keyboard stop, before the header</td>
+                  </tr>
+                  <tr>
+                    <td>Header landmark</td>
+                    <td><code>header</code></td>
+                    <td>Stays pinned while you scroll</td>
+                  </tr>
+                  <tr>
+                    <td>Reading progress</td>
+                    <td><code>progress</code></td>
+                    <td>Thin bar along the bottom of the navigation</td>
+                  </tr>
+                  <tr>
+                    <td>Project search</td>
+                    <td><code>search</code></td>
+                    <td>Work section, plus the / shortcut</td>
+                  </tr>
+                  <tr>
+                    <td>Code specimen</td>
+                    <td><code>figure</code></td>
+                    <td>Hero, beside the introduction</td>
+                  </tr>
+                  <tr>
+                    <td>Sortable table</td>
+                    <td><code>table</code></td>
+                    <td>This table</td>
+                  </tr>
+                  <tr>
+                    <td>Tabs</td>
+                    <td><code>tablist</code></td>
+                    <td>This craft section</td>
+                  </tr>
+                  <tr>
+                    <td>Live meter</td>
+                    <td><code>meter</code></td>
+                    <td>Contact message length</td>
+                  </tr>
+                  <tr>
+                    <td>Disclosure</td>
+                    <td><code>details</code></td>
+                    <td>Questions, further down the page</td>
+                  </tr>
+                  <tr>
+                    <td>Dialog</td>
+                    <td><code>dialog</code></td>
+                    <td>The brief button on this page</td>
+                  </tr>
+                  <tr>
+                    <td>Validated form</td>
+                    <td><code>form</code></td>
+                    <td>Contact section</td>
+                  </tr>
+                  <tr>
+                    <td>Glossary popover</td>
+                    <td><code>popover</code></td>
+                    <td>Open the glossary, above</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-form" aria-labelledby="tab-form" tabindex="0" hidden>
+            <p class="hint">Nothing here is sent. The meter follows the note, and the message follows the email field.</p>
+            <form id="specimenForm" class="stack" novalidate>
+              <div class="field">
+                <label for="specimenEmail">Sample email</label>
+                <input id="specimenEmail" name="specimenEmail" type="email" autocomplete="off" spellcheck="false" required aria-describedby="specimenResult">
+              </div>
+              <div class="field">
+                <label for="specimenNote">Note</label>
+                <textarea id="specimenNote" name="specimenNote" maxlength="140" rows="3"></textarea>
+              </div>
+              <div class="meter-row">
+                <div class="meter-meta">
+                  <span>Note length</span>
+                  <span id="specimenCount" aria-hidden="true">0 / 140</span>
+                </div>
+                <meter id="specimenMeter" min="0" max="140" low="20" high="120" optimum="80" value="0" aria-label="Note length"></meter>
+              </div>
+              <output id="specimenResult" for="specimenEmail">Type an address. The result updates as you go.</output>
+              <button type="submit" class="btn btn-primary">Check address</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span>04</span> Process</p>
+          <h2 id="process-title">How a page gets made</h2>
+          <p class="lede">Design starts in the document outline, not in a picture of the homepage.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <h3>Outline</h3>
+            <p>Write the headings and the landmarks first. If the outline is muddy, the layout will be too.</p>
+          </li>
+          <li>
+            <h3>Mark up</h3>
+            <p>Pick the element that already has the meaning: button, form, dialog, table, time, details.</p>
+          </li>
+          <li>
+            <h3>Design</h3>
+            <p>Use CSS for rhythm, color, and states: hover, focus, error, empty, and dark. The document stays readable underneath.</p>
+          </li>
+          <li>
+            <h3>Prove</h3>
+            <p>Tab through the page, check the contrast, resize it, and try it once with JavaScript turned off.</p>
+          </li>
+        </ol>
+        <figure class="principle">
+          <blockquote>
+            <p>If the markup is careless, the visual design is borrowing trust it did not earn.</p>
+          </blockquote>
+          <figcaption>Working principle, <cite>404 Industries</cite></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="questions-title" data-pattern="disclosure">
+      <div class="container questions-layout">
+        <header class="section-head">
+          <p class="eyebrow"><span>05</span> Questions</p>
+          <h2 id="questions-title">Before you write</h2>
+          <p class="lede">Short answers. The disclosures work even if the script on this page does not.</p>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>Why not a framework?</summary>
+            <p>For a site like this, the platform is enough. Less tooling, a readable view-source, and interactions that still make sense if a script fails to load.</p>
+          </details>
+          <details>
+            <summary>Does the form send anything?</summary>
+            <p>No. Validation and the confirmation run in your browser. Refresh the page and the brief is gone. A production version would post to the studio.</p>
+          </details>
+          <details>
+            <summary>What still works with JavaScript off?</summary>
+            <p>The writing, the links, these questions, and the glossary. Filtering, sorting, the theme switch, and the confirmation step are enhancements.</p>
+          </details>
+          <details>
+            <summary>How do I move around from the keyboard?</summary>
+            <p>Tab reaches each control. Enter or Space activates it. Escape closes the brief and the mobile menu. Press <kbd>/</kbd> to focus project search when you are not already typing in a field.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span>06</span> Contact</p>
+          <h2 id="contact-title">Start a project</h2>
+          <p class="lede">Tell us about the page you need. The form checks itself as you go, then shows the brief it would have sent.</p>
+        </header>
+
+        <div class="contact-layout">
+          <div>
+            <form id="contactForm" method="post" action="#contact" novalidate data-pattern="form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="name-error">
+                  <p id="name-error" class="error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required aria-describedby="email-error">
+                  <p id="email-error" class="error" hidden></p>
+                </div>
+
+                <fieldset class="field field-span">
+                  <legend>Best way to reply</legend>
+                  <div class="choice-row">
+                    <label class="choice"><input type="radio" name="reply" value="email" checked> Email</label>
+                    <label class="choice"><input type="radio" name="reply" value="phone"> Phone</label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="phone">Phone <span id="phoneOptional" class="optional">(optional)</span></label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
+                  <p id="phone-error" class="error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="site">Current website <span class="optional">(optional)</span></label>
+                  <input id="site" name="site" type="url" inputmode="url" autocomplete="url" placeholder="https://" spellcheck="false" aria-describedby="site-error">
+                  <p id="site-error" class="error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="project">Project type</label>
+                  <select id="project" name="project" required aria-describedby="project-error">
+                    <option value="">Select a type</option>
+                    <option value="Marketing site">Marketing site</option>
+                    <option value="Web application">Web application</option>
+                    <option value="Accessibility rebuild">Accessibility rebuild</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                  <p id="project-error" class="error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="start">Target start <span class="optional">(optional)</span></label>
+                  <input id="start" name="start" type="date" autocomplete="off">
+                </div>
+
+                <div class="field field-span">
+                  <div class="meter-meta">
+                    <label for="budget">Working budget</label>
+                    <span id="budgetOut" aria-hidden="true">$25k</span>
+                  </div>
+                  <input id="budget" name="budget" type="range" min="5" max="80" step="5" value="25" aria-describedby="budget-hint">
+                  <p id="budget-hint" class="hint">A range is enough. This is not a quote.</p>
+                </div>
+
+                <div class="field field-span">
+                  <label for="referral">How you found us <span class="optional">(optional)</span></label>
+                  <select id="referral" name="referral">
+                    <option value="">Choose one</option>
+                    <option value="Search">Search</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Already a client">Already a client</option>
+                    <option value="Somewhere else">Somewhere else</option>
+                  </select>
+                </div>
+                <div class="field field-span">
+                  <label for="message">About the project</label>
+                  <textarea id="message" name="message" required minlength="20" maxlength="800" rows="6" aria-describedby="message-hint message-error"></textarea>
+                  <p id="message-hint" class="hint">At least 20 characters. 800 is the maximum.</p>
+                  <div class="meter-row">
+                    <div class="meter-meta">
+                      <span>Length</span>
+                      <span id="messageCount" aria-hidden="true">0 / 800</span>
+                    </div>
+                    <meter id="messageMeter" min="0" max="800" low="20" high="640" optimum="240" value="0" aria-label="Message length" data-pattern="meter"></meter>
+                  </div>
+                  <p id="message-error" class="error" hidden></p>
+                </div>
+
+                <div class="field field-span">
+                  <label class="choice" for="consent">
+                    <input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error">
+                    <span>I understand this brief stays in the browser and is not sent.</span>
+                  </label>
+                  <p id="consent-error" class="error" hidden></p>
+                </div>
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Review my brief</button>
+              </div>
+              <p class="hint form-note">This demo confirms the brief locally. It does not store or email it.</p>
+            </form>
+
+            <div id="confirmation" class="confirmation" hidden tabindex="-1" aria-labelledby="confirmationTitle">
+              <p class="panel-title" id="confirmationTitle">Brief received locally</p>
+              <p>Nothing left this browser. Here is the brief a production form would have sent.</p>
+              <dl id="confirmationList" class="brief-list"></dl>
+              <button type="button" class="btn btn-ghost" id="resetForm">Write another</button>
+            </div>
+          </div>
+
+          <aside class="aside-card">
+            <h3>A useful brief</h3>
+            <p>Name the audience, the job of the page, the constraints, and how you will know it worked.</p>
+            <dl class="brief-list">
+              <dt>Audience</dt>
+              <dd>Who the page is for, in plain language.</dd>
+              <dt>Job</dt>
+              <dd>What they should be able to do before they leave.</dd>
+              <dt>Constraints</dt>
+              <dd>Timeline, content you already have, and anything that must not break.</dd>
+              <dt>Measure</dt>
+              <dd>The signal that tells you the page worked.</dd>
+            </dl>
+            <button type="button" class="btn btn-ghost" data-open-brief>Open this as a dialog</button>
+            <noscript>
+              <p>JavaScript is off, so the dialog stays closed. The list above is the same brief.</p>
+            </noscript>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="stack">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">404</span>
+          <span>Industries</span>
+        </a>
+        <p>Semantic sites for teams who care what the markup says.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#work" data-spy>Work</a></li>
+          <li><a href="#services" data-spy>Services</a></li>
+          <li><a href="#craft" data-spy>Craft</a></li>
+          <li><a href="#process" data-spy>Process</a></li>
+          <li><a href="#questions" data-spy>Questions</a></li>
+          <li><a href="#contact" data-spy>Contact</a></li>
+        </ul>
+      </nav>
+      <div class="stack">
+        <p>Revised <time datetime="2026-12-02">December 2, 2026</time>.</p>
+        <p><kbd>/</kbd> focuses project search.</p>
+        <p><a href="#top">Back to top</a></p>
+      </div>
     </div>
-  </div>
-</div>
+    <div class="container">
+      <hr>
+      <p class="legal">© <time datetime="2026">2026</time> 404 Industries. Static demonstration site.</p>
+    </div>
+  </footer>
 
-<script>
-const questions = [
-  "Do you talk to yourself when nobody is around?",
-  "Have you ever opened the fridge multiple times hoping something new would appear?",
-  "Do you say 'what?' and then understand what someone said before they repeat themselves?",
-  "Have you ever laughed at your own joke before finishing it?",
-  "Do you sometimes walk into a room and completely forget why you're there?",
-  "Have you ever ignored a notification and then checked your phone to see if you got any notifications?",
-  "Do you make up imaginary arguments in your head and win them?",
-  "Have you ever stayed up way too late even though you were already tired?"
-];
+  <dialog id="briefDialog" aria-labelledby="briefTitle" closedby="any" data-pattern="dialog">
+    <p class="panel-title" id="briefTitle">What a brief includes</p>
+    <p>Four lines are enough to start. We can fill the rest in together.</p>
+    <dl class="brief-list">
+      <dt>Audience</dt>
+      <dd>Who the page is for, in plain language.</dd>
+      <dt>Job</dt>
+      <dd>What they should be able to do before they leave.</dd>
+      <dt>Constraints</dt>
+      <dd>Timeline, content you already have, and anything that must not break.</dd>
+      <dt>Measure</dt>
+      <dd>The signal that tells you the page worked.</dd>
+    </dl>
+    <form method="dialog" class="actions" id="closeBrief">
+      <button type="submit" class="btn btn-primary">Close</button>
+      <a class="btn btn-ghost" href="#contact" id="briefToForm">Continue to the form</a>
+    </form>
+  </dialog>
 
-let currentQuestion = 0;
-let yesCount = 0;
-
-function answer(isYes) {
-
-  if (isYes) {
-    yesCount++;
-  }
-
-  currentQuestion++;
-
-  if (currentQuestion < questions.length) {
-
-    document.getElementById("question").innerText =
-      questions[currentQuestion];
-
-    const progress =
-      ((currentQuestion + 1) / questions.length) * 100;
-
-    document.getElementById("progressBar").style.width =
-      progress + "%";
-
-  } else {
-
-    showResult();
-
-  }
-}
-
-function showResult() {
-
-  document.getElementById("quizSection")
-    .classList.add("d-none");
-
-  document.getElementById("resultSection")
-    .classList.remove("d-none");
-
-  let title = "";
-  let description = "";
-
-  if (yesCount <= 2) {
-
-    title = "You're Suspiciously Normal";
-
-    description =
-      "Either you have your life completely together or you weren't being entirely honest with this quiz.";
-
-  } else if (yesCount <= 4) {
-
-    title = "You're a Certified Goober";
-
-    description =
-      "A respectable amount of nonsense. You're functional, but there's definitely some goober activity happening.";
-
-  } else if (yesCount <= 6) {
-
-    title = "You're an Advanced Goofball";
-
-    description =
-      "The evidence is overwhelming. You have achieved a level of silliness that most people can only dream of.";
-
-  } else {
-
-    title = "You're the Supreme Silly Goose";
-
-    description =
-      "Congratulations. There was never any hope for you. The cat has reviewed your answers and officially confirmed your status.";
-
-  }
-
-  document.getElementById("resultTitle").innerText = title;
-  document.getElementById("resultText").innerText = description;
-}
-
-function restartQuiz() {
-
-  currentQuestion = 0;
-  yesCount = 0;
-
-  document.getElementById("question").innerText =
-    questions[0];
-
-  document.getElementById("progressBar").style.width =
-    (100 / questions.length) + "%";
-
-  document.getElementById("resultSection")
-    .classList.add("d-none");
-
-  document.getElementById("quizSection")
-    .classList.remove("d-none");
-}
-</script>
+  <script src="script.js"></script>
+</body>
+</html>
